@@ -1,0 +1,21 @@
+[build-system]
+requires = ["scikit-build-core>=0.9.0", "nanobind>=2.0.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "bpe_tokenizer"
+version = "0.1.0"
+description = "High-Performance O(N log V) BPE Tokenizer in C++17"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20"
+]
+
+[tool.scikit-build]
+build-dir = "build_py"
+cmake.args = [
+    "-DBPE_BUILD_PYTHON=ON"
+]
+wheel.packages = ["python/bpe_tokenizer"]
+cmake.build-type = "Release"
+editable.mode = "redirect"
